@@ -1,417 +1,146 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f9fa" />
-  <meta name="description" content="Découvrez la fiche de l'application en démo." />
-  <title>Nom de votre App — Marché d'applications</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --page: #f8f9fa;
-      --surface: #fff;
-      --ink: #202124;
-      --muted: #5f6368;
-      --line: #dadce0;
-      --green: #0b8043;
-      --green-dark: #096b38;
-      --soft-green: #e6f4ea;
-      --blue: #1a73e8;
-      --shadow: 0 1px 2px rgba(60, 64, 67, .12);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font-family: "Google Sans", "Segoe UI", Roboto, Arial, sans-serif;
-      line-height: 1.5;
-    }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; text-decoration: none; }
-
-    .topbar {
-      position: sticky;
-      z-index: 5;
-      top: 0;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      padding: 0 30px;
-      background: rgba(248, 249, 250, .96);
-      border-bottom: 1px solid #e8eaed;
-      backdrop-filter: blur(12px);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 220px;
-      color: #3c4043;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -.5px;
-    }
-    .brand-mark { width: 30px; height: 30px; }
-    .search {
-      width: min(720px, 60vw);
-      height: 48px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 18px;
-      background: #edf2f7;
-      border: 1px solid transparent;
-      border-radius: 28px;
-      color: var(--muted);
-    }
-    .search:focus-within { background: white; border-color: #c4c7c5; box-shadow: var(--shadow); }
-    .search svg { flex: 0 0 auto; }
-    .search input {
-      width: 100%;
-      padding: 0;
-      outline: none;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font-size: 14px;
-    }
-    .account {
-      width: 36px;
-      height: 36px;
-      margin-left: auto;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #d7e8ff;
-      color: #174ea6;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .nav {
-      display: flex;
-      gap: 32px;
-      padding: 0 32px;
-      background: var(--page);
-      border-bottom: 1px solid #e8eaed;
-    }
-    .nav a {
-      position: relative;
-      padding: 15px 2px 13px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .nav a.active { color: var(--green); }
-    .nav a.active::after {
-      position: absolute;
-      right: 0;
-      bottom: -1px;
-      left: 0;
-      height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: var(--green);
-      content: "";
-    }
-
-    main { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
-    .breadcrumbs { padding: 25px 0 18px; color: var(--muted); font-size: 13px; }
-    .breadcrumbs span { margin: 0 8px; color: #9aa0a6; }
-    .app-header {
-      display: grid;
-      grid-template-columns: 128px minmax(0, 1fr) 210px;
-      gap: 26px;
-      align-items: center;
-      padding: 18px 0 30px;
-      border-bottom: 1px solid var(--line);
-    }
-    .app-icon {
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 25px;
-      background: linear-gradient(145deg, #5ed6a4, #12a76a 55%, #087b57);
-      box-shadow: 0 5px 16px rgba(13, 119, 76, .2);
-    }
-    .app-icon svg { width: 68px; height: 68px; }
-    h1 { margin: 0 0 2px; font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -.6px; }
-    .developer { color: var(--green); font-size: 14px; font-weight: 500; }
-    .tagline { margin: 7px 0 15px; color: var(--muted); font-size: 14px; }
-    .stats { display: flex; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 12px; }
-    .stat { min-width: 91px; padding: 0 18px; text-align: center; border-right: 1px solid var(--line); }
-    .stat:first-child { padding-left: 0; text-align: left; }
-    .stat:last-child { border-right: 0; }
-    .stat strong { display: block; color: #3c4043; font-size: 14px; font-weight: 600; }
-    .stars { letter-spacing: 1px; }
-    .install-area { display: flex; flex-direction: column; align-items: stretch; gap: 11px; }
-    .install {
-      min-height: 42px;
-      padding: 0 24px;
-      border: 0;
-      border-radius: 7px;
-      background: var(--green);
-      color: white;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      transition: background .15s, box-shadow .15s;
-    }
-    .install:hover { background: var(--green-dark); box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
-    .demo-note { min-height: 18px; margin: 0; color: var(--muted); font-size: 11px; text-align: center; }
-    .icon-button {
-      width: fit-content;
-      align-self: center;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      border: 0;
-      background: transparent;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 500;
-    }
-    .icon-button:hover { background: var(--soft-green); border-radius: 20px; }
-    .icon-button.saved { color: #b3261e; }
-
-    .section { padding: 27px 0 29px; border-bottom: 1px solid var(--line); }
-    .section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 17px; }
-    h2 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.2px; }
-    .arrow-link { color: var(--green); font-size: 13px; font-weight: 500; }
-    .screenshots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .shot {
-      min-height: 210px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-      padding: 17px;
-      border-radius: 12px;
-      color: white;
-      isolation: isolate;
-      position: relative;
-    }
-    .shot::before, .shot::after { position: absolute; z-index: -1; content: ""; }
-    .shot::before { inset: 0; background: linear-gradient(155deg, transparent 30%, rgba(0,0,0,.62)); }
-    .shot::after { width: 165px; height: 165px; top: -32px; right: -25px; border: 24px solid rgba(255,255,255,.2); border-radius: 50%; }
-    .shot:nth-child(1) { background: linear-gradient(140deg, #58bd95, #136d5a); }
-    .shot:nth-child(2) { background: linear-gradient(140deg, #74a9ea, #344c9b); }
-    .shot:nth-child(3) { background: linear-gradient(140deg, #f8bc6d, #d85e4d); }
-    .shot:nth-child(4) { background: linear-gradient(140deg, #9e8add, #503a88); }
-    .shot-copy { max-width: 190px; }
-    .shot-copy small { display: block; opacity: .8; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase; }
-    .shot-copy strong { display: block; margin-top: 3px; font-size: 17px; line-height: 1.2; }
-    .about-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); gap: 64px; }
-    .description { max-width: 680px; margin: 12px 0 18px; color: var(--muted); font-size: 14px; }
-    .read-more { padding: 0; border: 0; background: transparent; color: var(--green); font-size: 13px; font-weight: 600; }
-    .info-list { display: grid; gap: 17px; }
-    .info-row { display: flex; gap: 13px; align-items: flex-start; color: var(--muted); font-size: 13px; }
-    .info-row svg { width: 19px; height: 19px; flex: 0 0 auto; color: #5f6368; }
-    .info-row strong { display: block; color: #3c4043; font-size: 13px; font-weight: 500; }
-    .ratings { display: grid; grid-template-columns: 160px 1fr; gap: 36px; align-items: center; }
-    .score { text-align: center; }
-    .score strong { display: block; font-size: 54px; font-weight: 400; line-height: 1.1; }
-    .score span { display: block; color: var(--muted); font-size: 12px; }
-    .rating-bars { display: grid; gap: 5px; }
-    .rating-line { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; }
-    .bar { height: 9px; flex: 1; overflow: hidden; border-radius: 9px; background: #e8eaed; }
-    .bar i { display: block; height: 100%; border-radius: inherit; background: #5f6368; }
-    footer { padding: 26px 0 42px; color: var(--muted); font-size: 12px; }
-    .toast {
-      position: fixed;
-      z-index: 10;
-      right: 24px;
-      bottom: 24px;
-      max-width: min(360px, calc(100vw - 48px));
-      padding: 13px 18px;
-      border-radius: 8px;
-      background: #303134;
-      color: white;
-      font-size: 13px;
-      box-shadow: 0 4px 16px rgba(0,0,0,.22);
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity .2s, transform .2s;
-    }
-    .toast.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 760px) {
-      .topbar { height: 64px; gap: 14px; padding: 0 16px; }
-      .brand { min-width: auto; font-size: 0; }
-      .brand-mark { width: 31px; }
-      .search { width: 100%; height: 42px; }
-      .account { display: none; }
-      .nav { gap: 25px; overflow-x: auto; padding: 0 20px; white-space: nowrap; }
-      main { width: calc(100% - 40px); }
-      .breadcrumbs { padding-top: 20px; }
-      .app-header { grid-template-columns: 82px minmax(0, 1fr); gap: 15px; padding-top: 10px; }
-      .app-icon { width: 78px; height: 78px; border-radius: 19px; }
-      .app-icon svg { width: 49px; }
-      .app-summary { min-width: 0; }
-      .tagline { margin: 4px 0 10px; }
-      .stats { gap: 0; }
-      .stat { min-width: auto; padding: 0 10px; }
-      .stat:first-child { padding-left: 0; }
-      .stat strong { font-size: 12px; }
-      .stat span { font-size: 10px; }
-      .install-area { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; }
-      .install { width: 100%; }
-      .demo-note { grid-column: 1 / -1; grid-row: 2; text-align: left; }
-      .icon-button { grid-column: 2; grid-row: 1; }
-      .screenshots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .shot { min-height: 175px; }
-      .about-grid { grid-template-columns: 1fr; gap: 25px; }
-      .ratings { grid-template-columns: 105px 1fr; gap: 18px; }
-      .score strong { font-size: 44px; }
-    }
-    @media (max-width: 390px) {
-      main { width: calc(100% - 28px); }
-      .nav { gap: 20px; }
-      .stat { padding: 0 7px; }
-      .stat span { font-size: 9px; }
-      .shot { min-height: 150px; padding: 12px; }
-      .shot-copy strong { font-size: 15px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Lamina — Taw’amatu rohi</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff1f3;--bg2:#f8d3da;--ink:#4a1220;--soft:#7a3346;--gold:#a67c37;--card:rgba(255,255,255,.7);--line:rgba(166,124,55,.4);--rose:#c2233f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0a14;--bg2:#4a1020;--ink:#fbe9ec;--soft:#e9b8c2;--gold:#e2bd78;--card:rgba(20,4,10,.55);--line:rgba(226,189,120,.4);--rose:#e0405e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a0a14;--bg2:#4a1020;--ink:#fbe9ec;--soft:#e9b8c2;--gold:#e2bd78;--card:rgba(20,4,10,.55);--line:rgba(226,189,120,.4);--rose:#e0405e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg1) 70%) fixed;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.7;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:0 20px 60px;position:relative;z-index:2}
+.petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:18px;background:var(--rose);border-radius:150% 0 150% 0;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+section{padding:48px 0;text-align:center}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rose{width:92px;height:92px;filter:drop-shadow(0 6px 10px rgba(120,10,40,.4));animation:beat 3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.08)}}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl}
+.big{font-size:clamp(38px,11vw,64px);color:var(--gold);margin:10px 0 0;line-height:1.3}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(44px,13vw,76px);margin:0;line-height:1.1}
+.sub{color:var(--soft);font-style:italic;margin:6px 0 24px}
+.btn{font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,#c2233f,#8e1536);border:0;border-radius:40px;padding:14px 30px;cursor:pointer;box-shadow:0 8px 20px rgba(142,21,54,.35);font-size:20px}
+.btn:active{transform:scale(.97)}
+h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(36px,10vw,52px);color:var(--gold);margin:0 0 8px}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:8px 0 22px}
+.divider::before,.divider::after{content:"";height:1px;width:70px;background:var(--line)}
+.divider svg{width:26px;height:26px}
+.letter{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:30px 24px;text-align:left;box-shadow:0 14px 40px rgba(90,10,30,.18);display:none}
+.letter.show{display:block;animation:unfold .9s ease both}
+@keyframes unfold{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.letter p{margin:0 0 16px}
+.sign{font-family:"Great Vibes",cursive;font-size:36px;color:var(--gold);text-align:right;margin:10px 0 0!important}
+.poem{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 20px;margin:0 0 22px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(90,10,30,.14)}
+.poem .ar{font-size:clamp(26px,7vw,34px);color:var(--gold);line-height:2;margin:0}
+.poem .tr{font-style:italic;color:var(--soft);margin:8px 0 0}
+.note{font-size:16px;color:var(--soft);opacity:.85}
+.date{border:2px solid var(--gold);border-radius:22px;padding:34px 22px;background:var(--card);backdrop-filter:blur(6px)}
+.date .day{font-family:"Great Vibes",cursive;font-size:clamp(54px,16vw,88px);color:var(--rose);line-height:1}
+#answer{min-height:60px;margin-top:20px;font-size:22px;font-style:italic;color:var(--soft)}
+footer{text-align:center;color:var(--soft);padding:10px 0 30px;font-style:italic}
+</style>
 </head>
 <body>
-  <header>
-    <div class="topbar">
-      <a class="brand" href="#top" aria-label="Marché d'applications, accueil">
-        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
-          <path fill="#34a853" d="M4 5.8c-.6.7-1 1.7-1 2.9v18.6c0 1.2.4 2.2 1 2.9L18 18z" />
-          <path fill="#4285f4" d="m4 30.2 17-10.1-3-2.1z" />
-          <path fill="#fbbc04" d="m21 20.1 8.5 5.1c1.7 1 3.5-.2 3.5-2.1v-1.2c0-.8-.4-1.5-1.2-2l-8.3-5z" />
-          <path fill="#ea4335" d="m4 5.8 17 10.1 2.5-1.5z" />
-        </svg>
-        Marché d'applications
-      </a>
-      <label class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input type="search" placeholder="Rechercher des applications et des jeux" aria-label="Rechercher" />
-      </label>
-      <div class="account" aria-label="Profil">K</div>
-    </div>
-    <nav class="nav" aria-label="Navigation principale">
-      <a class="active" href="#top">Applications</a>
-      <a href="#captures">Jeux</a>
-      <a href="#about">Enfants</a>
-    </nav>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="r" viewBox="0 0 100 100">
+<g fill="#8e1536"><circle cx="50" cy="22" r="22"/><circle cx="76" cy="41" r="22"/><circle cx="66" cy="72" r="22"/><circle cx="34" cy="72" r="22"/><circle cx="24" cy="41" r="22"/></g>
+<g fill="#b3203f"><circle cx="50" cy="32" r="16"/><circle cx="68" cy="46" r="16"/><circle cx="61" cy="66" r="16"/><circle cx="39" cy="66" r="16"/><circle cx="32" cy="46" r="16"/></g>
+<circle cx="50" cy="52" r="17" fill="#d0314f"/>
+<path d="M50 44c8-2 12 6 6 11-6 4-14 0-13-7 1-6 9-8 13-4" fill="none" stroke="#8e1536" stroke-width="2.5" stroke-linecap="round"/>
+</symbol></defs></svg>
 
-  <main id="top">
-    <div class="breadcrumbs">Applications <span>›</span> Outils <span>›</span> Nom de votre App</div>
+<div class="petals" id="petals"></div>
 
-    <section class="app-header" aria-labelledby="app-title">
-      <div class="app-icon" aria-hidden="true">
-        <svg viewBox="0 0 72 72" fill="none"><path d="M36 8 62 22v28L36 64 10 50V22L36 8Z" fill="rgba(255,255,255,.18)"/><path d="m24 37 8 8 17-19" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-      <div class="app-summary">
-        <h1 id="app-title">Nom de votre App</h1>
-        <a class="developer" href="#about">VotreStudio</a>
-        <p class="tagline">Une expérience simple, pensée pour vous.</p>
-        <div class="stats" aria-label="Informations de l'application">
-          <div class="stat"><strong>4,8 <span class="stars">★</span></strong><span>1,2 k avis</span></div>
-          <div class="stat"><strong>10 k+</strong><span>Téléchargements</span></div>
-          <div class="stat"><strong>Tout public</strong><span>Classification</span></div>
-        </div>
-      </div>
-      <div class="install-area">
-        <button class="install" id="install-button" type="button">Installer</button>
-        <p class="demo-note" id="install-note">Démo visuelle — aucun APK n'est associé.</p>
-        <button class="icon-button" id="save-button" type="button" aria-pressed="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4.8c0-.99.81-1.8 1.8-1.8h8.4c.99 0 1.8.81 1.8 1.8V21l-6-3.8L6 21V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-          Ajouter à la liste de souhaits
-        </button>
-      </div>
-    </section>
+<main>
+<section class="hero">
+  <svg class="rose"><use href="#r"/></svg>
+  <p class="ar big">توأمةُ روحي</p>
+  <p class="sub">Taw’amatu rohi — la jumelle de mon âme</p>
+  <h1 class="script">Lamina</h1>
+  <p class="sub">J’ai écrit ces mots rien que pour toi…</p>
+  <button class="btn" id="open">Ouvrir ma lettre 💌</button>
+</section>
 
-    <section class="section" id="captures" aria-labelledby="screens-title">
-      <div class="section-heading"><h2 id="screens-title">Aperçu de l'application</h2><span class="arrow-link" aria-hidden="true">›</span></div>
-      <div class="screenshots">
-        <div class="shot"><div class="shot-copy"><small>Tout au même endroit</small><strong>Clair et facile à utiliser</strong></div></div>
-        <div class="shot"><div class="shot-copy"><small>À votre rythme</small><strong>Retrouvez l'essentiel</strong></div></div>
-        <div class="shot"><div class="shot-copy"><small>Simplement</small><strong>Une expérience fluide</strong></div></div>
-        <div class="shot"><div class="shot-copy"><small>Au quotidien</small><strong>Fait pour vous</strong></div></div>
-      </div>
-    </section>
+<section id="letter-sec">
+  <h2>Ma lettre</h2>
+  <div class="divider"><svg><use href="#r"/></svg></div>
+  <div class="letter" id="letter">
+    <p><b>Ma Lamina chérie,</b></p>
+    <p>J’ai recommencé ce message plusieurs fois, parce que les mots me paraissaient toujours trop petits pour ce que je ressens. Alors je vais simplement te parler avec mon cœur, comme si tu étais devant moi.</p>
+    <p>Tu sais, il y a des personnes qui entrent dans notre vie sans bruit, et qui, sans qu’on s’en rende compte, la rendent plus douce, plus lumineuse. C’est exactement ce que tu as fait. Depuis que tu es là, mes journées ont une autre couleur. Ton sourire, ta voix, ta façon d’être… tout chez toi me fait du bien.</p>
+    <p>Je t’appelle <i>Taw’amatu rohi</i>, la jumelle de mon âme, parce que c’est la seule façon de dire ce que tu es pour moi. Quand je pense à toi, je me sens apaisé, chez moi, comme si une part de moi t’avait toujours connue.</p>
+    <p>Je veux que tu saches une chose, et que tu la gardes précieusement : <b>tu comptes plus que tout pour moi.</b> Plus que tout ce que je pourrais te dire, plus que tout ce que je saurais t’écrire. Je suis là, avec sincérité, avec tendresse, et avec l’envie de prendre soin de toi.</p>
+    <p>Et puisque les belles choses se vivent, j’ai hâte d’être à <b>samedi</b>. Notre sortie, c’est bien plus qu’un rendez-vous pour moi : c’est un moment que j’attends comme on attend le printemps. Je veux te voir sourire, t’écouter, rire avec toi, et que tu te sentes aussi spéciale que tu l’es vraiment.</p>
+    <p>Merci d’exister, Lamina. Merci d’être toi.</p>
+    <p class="sign">Itiela R.</p>
+  </div>
+</section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="about-grid">
-        <div>
-          <div class="section-heading"><h2 id="about-title">À propos de cette application</h2><span class="arrow-link" aria-hidden="true">›</span></div>
-          <p class="description" id="description">Découvrez une application conçue pour rendre vos tâches du quotidien plus simples. Retrouvez une interface intuitive, des fonctionnalités utiles et une expérience agréable sur votre appareil Android. Cette fiche est une démonstration de présentation et peut être personnalisée avec les informations de votre application.</p>
-          <button class="read-more" id="read-more" type="button" aria-expanded="false">En savoir plus</button>
-        </div>
-        <div class="info-list" aria-label="Détails de l'application">
-          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.9 7.5-9.5V6L12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Sécurité des données</strong>En savoir plus sur la collecte des données</span></div>
-          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>Mise à jour</strong>Version de démonstration</span></div>
-          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H8l-4 3V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><strong>Assistance</strong>Contactez le développeur</span></div>
-        </div>
-      </div>
-    </section>
+<section>
+  <h2>Des vers pour toi</h2>
+  <div class="divider"><svg><use href="#r"/></svg></div>
+  <div class="poem">
+    <p class="ar">أنتِ توأمةُ روحي، وما الروحُ إلا حيثُ تكونين</p>
+    <p class="tr">Tu es la jumelle de mon âme, et l’âme n’habite que là où tu es.</p>
+  </div>
+  <div class="poem">
+    <p class="ar">إذا ابتسمتِ أزهرَ العمرُ في قلبي، وإذا غبتِ ذبلَ الربيعُ في عيني</p>
+    <p class="tr">Quand tu souris, ma vie fleurit dans mon cœur ; quand tu t’éloignes, le printemps se fane dans mes yeux.</p>
+  </div>
+  <div class="poem">
+    <p class="ar">كلُّ الورودِ تغارُ من اسمِكِ، فاسمُكِ أحلى ما قالتهُ الحياة</p>
+    <p class="tr">Toutes les roses envient ton nom, car ton nom est la plus douce parole que la vie ait prononcée.</p>
+  </div>
+  <div class="poem">
+    <p class="ar">أنتِ عندي أغلى من كلِّ شيء، وأقربُ إلى قلبي من نبضي</p>
+    <p class="tr">Tu m’es plus précieuse que toute chose, et plus proche de mon cœur que mon propre battement.</p>
+  </div>
+  <p class="note">Ces vers sont des mots écrits pour toi, avec tout ce que j’ai dans le cœur.</p>
+</section>
 
-    <section class="section" aria-labelledby="rating-title">
-      <div class="section-heading"><h2 id="rating-title">Notes et avis</h2><span class="arrow-link" aria-hidden="true">›</span></div>
-      <div class="ratings">
-        <div class="score"><strong>4,8</strong><span>★★★★★</span><span>1 248 avis</span></div>
-        <div class="rating-bars" aria-label="Répartition indicative des avis">
-          <div class="rating-line"><span>5</span><div class="bar"><i style="width:82%"></i></div></div>
-          <div class="rating-line"><span>4</span><div class="bar"><i style="width:12%"></i></div></div>
-          <div class="rating-line"><span>3</span><div class="bar"><i style="width:4%"></i></div></div>
-          <div class="rating-line"><span>2</span><div class="bar"><i style="width:1%"></i></div></div>
-          <div class="rating-line"><span>1</span><div class="bar"><i style="width:1%"></i></div></div>
-        </div>
-      </div>
-    </section>
-    <footer>Cette page est une maquette de démonstration. Les notes, téléchargements et informations affichés sont fictifs.</footer>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<section>
+  <div class="date">
+    <svg class="rose" style="width:64px;height:64px"><use href="#r"/></svg>
+    <h2 style="margin-top:10px">Notre rendez-vous</h2>
+    <div class="day">Samedi</div>
+    <p class="ar" style="font-size:34px;color:var(--gold);margin:4px 0">موعدُنا يومُ السبت</p>
+    <p>Je compte les heures avant de te retrouver, Lamina. Dis-moi que toi aussi, tu as hâte…</p>
+    <button class="btn" id="yes">Oui, j’ai hâte 💗</button>
+    <div id="answer"></div>
+  </div>
+</section>
 
-  <script>
-    const toast = document.getElementById('toast');
-    let toastTimer;
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('visible');
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove('visible'), 2800);
-    }
+<footer>
+  <p class="ar" style="font-size:28px;color:var(--gold);margin:0">أحبُّكِ يا توأمةَ روحي</p>
+  <p>Je t’aime, ma jumelle d’âme. 🌹</p>
+</footer>
+</main>
 
-    document.getElementById('install-button').addEventListener('click', () => {
-      showToast("Démo uniquement : aucun fichier APK n'est encore relié.");
-    });
-
-    const saveButton = document.getElementById('save-button');
-    saveButton.addEventListener('click', () => {
-      const saved = saveButton.getAttribute('aria-pressed') !== 'true';
-      saveButton.setAttribute('aria-pressed', String(saved));
-      saveButton.classList.toggle('saved', saved);
-      saveButton.lastChild.textContent = saved ? ' Ajoutée à votre liste de souhaits' : ' Ajouter à la liste de souhaits';
-      showToast(saved ? 'Application ajoutée à votre liste de souhaits.' : 'Application retirée de votre liste.');
-    });
-
-    const description = document.getElementById('description');
-    const readMore = document.getElementById('read-more');
-    const fullDescription = description.textContent;
-    const shortDescription = 'Découvrez une application conçue pour rendre vos tâches du quotidien plus simples. Retrouvez une interface intuitive, des fonctionnalités utiles et une expérience agréable sur votre appareil Android.';
-    description.textContent = shortDescription;
-    readMore.addEventListener('click', () => {
-      const expanded = readMore.getAttribute('aria-expanded') !== 'true';
-      readMore.setAttribute('aria-expanded', String(expanded));
-      description.textContent = expanded ? fullDescription : shortDescription;
-      readMore.textContent = expanded ? 'Afficher moins' : 'En savoir plus';
-    });
-  </script>
+<script>
+(function(){
+var c=document.getElementById('petals'),cols=['#c2233f','#e0405e','#8e1536','#f08fa3'];
+for(var i=0;i<22;i++){var p=document.createElement('div');p.className='petal';
+p.style.left=(Math.random()*100)+'%';p.style.background=cols[i%4];
+p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+p.style.animationDuration=(9+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*18)+'s';
+p.style.transform='scale('+(.6+Math.random()*.9)+')';c.appendChild(p);}
+document.getElementById('open').onclick=function(){
+var l=document.getElementById('letter');l.classList.add('show');
+document.getElementById('letter-sec').scrollIntoView({behavior:'smooth'});};
+document.getElementById('yes').onclick=function(){
+document.getElementById('answer').innerHTML='Moi aussi, Lamina… samedi sera à nous. 🌹';
+for(var i=0;i<26;i++){var p=document.createElement('div');p.className='petal';
+p.style.left=(Math.random()*100)+'%';p.style.background=cols[i%4];p.style.opacity='.95';
+p.style.setProperty('--dx',(Math.random()*200-100)+'px');
+p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationIterationCount='1';
+c.appendChild(p);}};
+})();
+</script>
 </body>
 </html>
