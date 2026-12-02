@@ -3,11 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Télécharger l'application</title>
+  <title>Télécharger l'application Android</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --bg-card: rgba(17, 24, 39, 0.82);
+      --border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-1: #10b981;
+      --accent-2: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.16), transparent 40%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px var(--accent-1);
+    }
+
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #041310;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .btn-download {
+      display: block;
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #041310;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 34px rgba(6, 182, 212, 0.34);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .note {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
 </head>
 <body>
-  <h1>Télécharger l'APK Android</h1>
-  <p>Cliquez ci-dessous pour télécharger la dernière version de l'application.</p>
-  <a href="LIEN_VERS_VOTRE_APK" download>Télécharger l'APK</a>
+  <main class="card">
+    <div class="badge">
+      <span class="dot"></span>
+      Disponible sur Android
+    </div>
+
+    <div class="app-icon">APK</div>
+
+    <h1>Nom de votre App</h1>
+    <p class="subtitle">
+      Téléchargez la dernière version de l'application directement et installez-la sur votre téléphone Android.
+    </p>
+
+    <div class="meta">
+      <div class="meta-box">
+        <span class="meta-label">Version</span>
+        <span class="meta-value">v1.0.0</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Format</span>
+        <span class="meta-value">APK</span>
+      </div>
+      <div class="meta-box">
+        <span class="meta-label">Plateforme</span>
+        <span class="meta-value">Android</span>
+      </div>
+    </div>
+
+    <a class="btn-download" href="COLLEZ_LE_LIEN_DE_VOTRE_APK_ICI" download>
+      Télécharger l'APK
+    </a>
+
+    <p class="note">
+      Si Android demande l'autorisation, activez « Installer des applications inconnues » dans votre navigateur puis ouvrez le fichier téléchargé.
+    </p>
+  </main>
 </body>
 </html>
